@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Trainer</title>
+    <link rel="stylesheet" href="style.css?v=1.1">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>GYM TRAINER</h1>
+            <p>Train with AI</p>
+        </header>
+
+        <main class="content-wrapper">
+            <section class="form-section">
+                <h2>Build Your Plan</h2>
+                <form id="workout-form">
+                    
+                    <div class="form-group">
+                        <label for="aim">Aim</label>
+                        <select id="aim" name="aim" required>
+                            <option value="" disabled selected>Select Aim</option>
+                            <option value="Muscle gain">Muscle Gain</option>
+                            <option value="Fat loss">Fat Loss</option>
+                            <option value="Body recomposition">Body Recomposition</option>
+                            <option value="Basic fitness">Basic Fitness</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experience">Experience Level</label>
+                        <select id="experience" name="experience" required>
+                            <option value="" disabled selected>Select Level</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="equipment">Equipment Available</label>
+                        <select id="equipment" name="equipment" required>
+                            <option value="" disabled selected>Select Equipment</option>
+                            <option value="Gym">Full Gym</option>
+                            <option value="Only dumbbell">Only Dumbbell</option>
+                            <option value="Only resistance band">Only Resistance Band</option>
+                            <option value="Only body weight">Only Body Weight</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="duration">Time For Workout</label>
+                        <select id="duration" name="duration" required>
+                            <option value="" disabled selected>Select Time</option>
+                            <option value="30 mins">30 mins</option>
+                            <option value="45 mins">45 mins</option>
+                            <option value="60 mins">60 mins</option>
+                            <option value="90+ mins">90+ mins</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Workout Days</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="days" value="Mon"> Mon</label>
+                            <label><input type="checkbox" name="days" value="Tue"> Tue</label>
+                            <label><input type="checkbox" name="days" value="Wed"> Wed</label>
+                            <label><input type="checkbox" name="days" value="Thu"> Thu</label>
+                            <label><input type="checkbox" name="days" value="Fri"> Fri</label>
+                            <label><input type="checkbox" name="days" value="Sat"> Sat</label>
+                            <label><input type="checkbox" name="days" value="Sun"> Sun</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mode">AI Generation Mode</label>
+                        <select id="mode" name="mode" required>
+                            <option value="groq" selected>Groq API</option>
+                            <option value="hybrid">Hybrid (Local Model Exercises + Groq Display)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Generate Plan</button>
+                </form>
+            </section>
+
+            <section class="results-section">
+                <div id="loading" class="hidden">
+                    <div class="spinner"></div>
+                    <p>Generating your AI workout plan...</p>
+                </div>
+                
+                <div id="plan-display" class="hidden">
+                    <div class="results-header">
+                        <h2>Your <span class="highlight">Workout Plan</span></h2>
+                        <div class="button-group">
+                            <button id="preview-pdf" class="download-btn">Preview</button>
+                            <button id="download-pdf" class="download-btn">Download PDF</button>
+                        </div>
+                    </div>
+                    <div id="plan-content"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- PDF Preview Modal -->
+    <div id="preview-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Workout Plan Preview</h3>
+                <button id="close-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <iframe id="pdf-preview-frame"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include marked.js for rendering markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Include html2pdf.js for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
